@@ -10,11 +10,11 @@ z2
 cModel Technology
 dC:/intelFPGA/20.1
 Ecpu
-Z0 w1795939882
+Z0 w1795941981
 Z1 DPx4 ieee 11 numeric_std 0 22 aU^R8eGcicLcUFIaBQSL>3
 Z2 DPx3 std 6 textio 0 22 zE1`LPoLg^DX3Oz^4Fj1K3
 Z3 DPx4 ieee 14 std_logic_1164 0 22 cVAk:aDinOX8^VGI1ekP<3
-!i122 672
+!i122 690
 Z4 dC:/Users/kftsh/Documents/FPGA NES
 Z5 8C:/Users/kftsh/Documents/FPGA NES/src/cpu/cpu.vhd
 Z6 FC:/Users/kftsh/Documents/FPGA NES/src/cpu/cpu.vhd
@@ -24,9 +24,9 @@ VbaTiAiHEhzzX>f?;;0J1m3
 !s100 0nWE?MW@idoG5kZcHFfdn1
 Z7 OV;C;2020.1;71
 32
-Z8 !s110 1795940106
+Z8 !s110 1795942459
 !i10b 1
-Z9 !s108 1795940106.000000
+Z9 !s108 1795942459.000000
 Z10 !s90 -reportprogress|300|-work|work|-2002|-explicit|-suppress|1339|-stats=none|C:/Users/kftsh/Documents/FPGA NES/src/cpu/cpu.vhd|
 Z11 !s107 C:/Users/kftsh/Documents/FPGA NES/src/cpu/cpu.vhd|
 !i113 1
@@ -37,11 +37,11 @@ R1
 R2
 R3
 DEx4 work 3 cpu 0 22 baTiAiHEhzzX>f?;;0J1m3
-!i122 672
-l153
-L85 670
-VI>[WJd_7T=UAY@YDCmkJU1
-!s100 MJboDjDd]zUzegH3MMi`40
+!i122 690
+l125
+L54 764
+VoBih:S42O>fSTcA=ZbAGa1
+!s100 9DJ2i77OjZ<]:A>lO8n3=0
 R7
 32
 R8
@@ -57,7 +57,7 @@ Z14 w1795902615
 R1
 R2
 R3
-!i122 676
+!i122 694
 R4
 Z15 8C:/Users/kftsh/Documents/FPGA NES/src/cpu/cpu_ram_test.vhd
 Z16 FC:/Users/kftsh/Documents/FPGA NES/src/cpu/cpu_ram_test.vhd
@@ -67,9 +67,9 @@ VBEAG4=;cdf4HV4hbUUbG53
 !s100 ENWnSIaB`D31hCNOZj0[:2
 R7
 32
-Z17 !s110 1795940107
+Z17 !s110 1795942460
 !i10b 1
-Z18 !s108 1795940107.000000
+Z18 !s108 1795942460.000000
 Z19 !s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|C:/Users/kftsh/Documents/FPGA NES/src/cpu/cpu_ram_test.vhd|
 Z20 !s107 C:/Users/kftsh/Documents/FPGA NES/src/cpu/cpu_ram_test.vhd|
 !i113 1
@@ -80,7 +80,7 @@ R1
 R2
 R3
 Z22 DEx4 work 12 cpu_ram_test 0 22 BEAG4=;cdf4HV4hbUUbG53
-!i122 676
+!i122 694
 l89
 Z23 L12 121
 Z24 V4KLZEkO9QchNVAn_eI7A33
@@ -100,7 +100,7 @@ Z26 w1795902634
 R1
 R2
 R3
-!i122 673
+!i122 691
 R4
 Z27 8C:/Users/kftsh/Documents/FPGA NES/src/cpu/cpu_test.vhd
 Z28 FC:/Users/kftsh/Documents/FPGA NES/src/cpu/cpu_test.vhd
@@ -123,7 +123,7 @@ R1
 R2
 R3
 DEx4 work 8 cpu_test 0 22 [CikQPakCG<dHaWSgMaZj0
-!i122 673
+!i122 691
 l71
 L10 172
 V6c^keJ=E`5kDk?AIP:Un`0
@@ -139,7 +139,7 @@ R30
 R21
 R13
 Eflow_check
-R0
+Z31 w1795939882
 R1
 R2
 R3
@@ -153,9 +153,9 @@ V26TK?D8TN`ComdcXNch9D0
 !s100 c7I<cR8J7lGKEjI9jk27b3
 R7
 32
-R8
+Z32 !s110 1795940106
 !i10b 1
-R9
+Z33 !s108 1795940106.000000
 R10
 R11
 !i113 1
@@ -173,22 +173,22 @@ VeQ>A>PR?][`9b[=J?9eHl1
 !s100 jBcLBATc[06GHW=mNDK?81
 R7
 32
-R8
+R32
 !i10b 1
-R9
+R33
 R10
 R11
 !i113 1
 R12
 R13
 Enes
-Z31 w1795641563
+Z34 w1795641563
 R2
 R3
-!i122 671
+!i122 689
 R4
-Z32 8C:/Users/kftsh/Documents/FPGA NES/NES.vhd
-Z33 FC:/Users/kftsh/Documents/FPGA NES/NES.vhd
+Z35 8C:/Users/kftsh/Documents/FPGA NES/NES.vhd
+Z36 FC:/Users/kftsh/Documents/FPGA NES/NES.vhd
 l0
 L7 1
 VNia]j:0Z=QLn6GjV3?5[13
@@ -197,9 +197,9 @@ R7
 32
 R8
 !i10b 1
-Z34 !s108 1795940105.000000
-Z35 !s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|C:/Users/kftsh/Documents/FPGA NES/NES.vhd|
-Z36 !s107 C:/Users/kftsh/Documents/FPGA NES/NES.vhd|
+R9
+Z37 !s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|C:/Users/kftsh/Documents/FPGA NES/NES.vhd|
+Z38 !s107 C:/Users/kftsh/Documents/FPGA NES/NES.vhd|
 !i113 1
 R21
 R13
@@ -207,7 +207,7 @@ Anes_arch
 R2
 R3
 DEx4 work 3 nes 0 22 Nia]j:0Z=QLn6GjV3?5[13
-!i122 671
+!i122 689
 l20
 L16 10
 VY<^67KgC^C11YzZ^io02R0
@@ -216,21 +216,21 @@ R7
 32
 R8
 !i10b 1
-R34
-R35
-R36
+R9
+R37
+R38
 !i113 1
 R21
 R13
 Eram
-Z37 w1795940098
+Z39 w1795942449
 R1
 R2
 R3
-!i122 675
+!i122 693
 R4
-Z38 8C:/Users/kftsh/Documents/FPGA NES/src/cpu/ram.vhd
-Z39 FC:/Users/kftsh/Documents/FPGA NES/src/cpu/ram.vhd
+Z40 8C:/Users/kftsh/Documents/FPGA NES/src/cpu/ram.vhd
+Z41 FC:/Users/kftsh/Documents/FPGA NES/src/cpu/ram.vhd
 l0
 L9 1
 VYfoB>hgH_^fjfD4WoO=jI0
@@ -239,9 +239,9 @@ R7
 32
 R17
 !i10b 1
-R9
-Z40 !s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|C:/Users/kftsh/Documents/FPGA NES/src/cpu/ram.vhd|
-Z41 !s107 C:/Users/kftsh/Documents/FPGA NES/src/cpu/ram.vhd|
+R18
+Z42 !s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|C:/Users/kftsh/Documents/FPGA NES/src/cpu/ram.vhd|
+Z43 !s107 C:/Users/kftsh/Documents/FPGA NES/src/cpu/ram.vhd|
 !i113 1
 R21
 R13
@@ -250,41 +250,41 @@ R1
 R2
 R3
 DEx4 work 3 ram 0 22 YfoB>hgH_^fjfD4WoO=jI0
-!i122 675
-l50
-L23 42
-Vc6]fFD>BZKTCK3l771nbd2
-!s100 b[L^=gQYIbj3fXd?oKQGg0
+!i122 693
+l59
+L23 51
+VjQTGejd45;n4d]77UMT2T0
+!s100 Xh9g9D`WjY^l_n6dHRcdP1
 R7
 32
 R17
 !i10b 1
-R9
-R40
-R41
+R18
+R42
+R43
 !i113 1
 R21
 R13
 Eram_test
-Z42 w1795701753
+Z44 w1795701753
 R1
 R2
 R3
-!i122 674
+!i122 692
 R4
-Z43 8C:/Users/kftsh/Documents/FPGA NES/src/cpu/ram_test.vhd
-Z44 FC:/Users/kftsh/Documents/FPGA NES/src/cpu/ram_test.vhd
+Z45 8C:/Users/kftsh/Documents/FPGA NES/src/cpu/ram_test.vhd
+Z46 FC:/Users/kftsh/Documents/FPGA NES/src/cpu/ram_test.vhd
 l0
 L5 1
 V3Mm:9CnUL`D`O32GZCSk>2
 !s100 [6J_jd9eG66eGN_PKdL6N2
 R7
 32
-R8
+R17
 !i10b 1
 R9
-Z45 !s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|C:/Users/kftsh/Documents/FPGA NES/src/cpu/ram_test.vhd|
-Z46 !s107 C:/Users/kftsh/Documents/FPGA NES/src/cpu/ram_test.vhd|
+Z47 !s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|C:/Users/kftsh/Documents/FPGA NES/src/cpu/ram_test.vhd|
+Z48 !s107 C:/Users/kftsh/Documents/FPGA NES/src/cpu/ram_test.vhd|
 !i113 1
 R21
 R13
@@ -293,18 +293,18 @@ R1
 R2
 R3
 DEx4 work 8 ram_test 0 22 3Mm:9CnUL`D`O32GZCSk>2
-!i122 674
+!i122 692
 l37
 L10 67
 VDDCeeZ=n1mnRoJ6U8^V1N1
 !s100 X3>7lgi2FfnmbI_a^nD<R1
 R7
 32
-R8
+R17
 !i10b 1
 R9
-R45
-R46
+R47
+R48
 !i113 1
 R21
 R13

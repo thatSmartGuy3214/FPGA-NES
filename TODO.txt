@@ -3,7 +3,7 @@ Task list
 CPU Opcode testing:
 Test: 
 IMPLIED: NOP (works)
-ZERO_PAGE: ADC #, AND#, ASL(works) (Test the rest before I work on more)
+ZERO_PAGE: ADC #, AND#, ASL(works) (Test the rest before I work on more), STA #, LDX #, STX #, STY #
 
 Addressing modes:
 Immediate: Done!

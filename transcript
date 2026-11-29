@@ -575,3 +575,104 @@ run
 # 
 # ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
 #    Time: 0 ps  Iteration: 1  Instance: /cpu_ram_test/dut2
+# Compile of NES.vhd was successful.
+# Compile of cpu.vhd was successful.
+# Compile of cpu_test.vhd was successful with warnings.
+# Compile of ram_test.vhd was successful with warnings.
+# Compile of ram.vhd was successful.
+# Compile of cpu_ram_test.vhd was successful with warnings.
+# 6 compiles, 0 failed with no errors.
+restart
+# ** Note: (vsim-12125) Error and warning message counts have been reset to '0' because of 'restart'.
+# Loading work.cpu_ram_test(test)
+# Loading work.cpu(processor)
+# Loading work.ram(reg)
+# ** Warning: (vsim-8683) Uninitialized out port /cpu_ram_test/dut/OE1 has no driver.
+# This port will contribute value (U) to the signal network.
+# ** Warning: (vsim-8683) Uninitialized out port /cpu_ram_test/dut/OE2 has no driver.
+# This port will contribute value (U) to the signal network.
+# ** Warning: (vsim-8683) Uninitialized out port /cpu_ram_test/dut/OUT1 has no driver.
+# This port will contribute value (U) to the signal network.
+# ** Warning: (vsim-8683) Uninitialized out port /cpu_ram_test/dut/OUT2 has no driver.
+# This port will contribute value (U) to the signal network.
+# ** Warning: (vsim-8683) Uninitialized out port /cpu_ram_test/dut/OUT3 has no driver.
+# This port will contribute value (U) to the signal network.
+# ** Warning: (vsim-8683) Uninitialized out port /cpu_ram_test/dut/AD2 has no driver.
+# This port will contribute value (U) to the signal network.
+run
+# GetModuleFileName: The specified module could not be found.
+# 
+# 
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ps  Iteration: 1  Instance: /cpu_ram_test/dut2
+restart
+# ** Note: (vsim-12125) Error and warning message counts have been reset to '0' because of 'restart'.
+# ** Warning: (vsim-8683) Uninitialized out port /cpu_ram_test/dut/OE1 has no driver.
+# This port will contribute value (U) to the signal network.
+# ** Warning: (vsim-8683) Uninitialized out port /cpu_ram_test/dut/OE2 has no driver.
+# This port will contribute value (U) to the signal network.
+# ** Warning: (vsim-8683) Uninitialized out port /cpu_ram_test/dut/OUT1 has no driver.
+# This port will contribute value (U) to the signal network.
+# ** Warning: (vsim-8683) Uninitialized out port /cpu_ram_test/dut/OUT2 has no driver.
+# This port will contribute value (U) to the signal network.
+# ** Warning: (vsim-8683) Uninitialized out port /cpu_ram_test/dut/OUT3 has no driver.
+# This port will contribute value (U) to the signal network.
+# ** Warning: (vsim-8683) Uninitialized out port /cpu_ram_test/dut/AD2 has no driver.
+# This port will contribute value (U) to the signal network.
+# Compile of NES.vhd was successful.
+# Compile of cpu.vhd was successful.
+# Compile of cpu_test.vhd was successful with warnings.
+# Compile of ram_test.vhd was successful with warnings.
+# Compile of ram.vhd was successful.
+# Compile of cpu_ram_test.vhd was successful with warnings.
+# 6 compiles, 0 failed with no errors.
+# Compile of NES.vhd was successful.
+# Compile of cpu.vhd was successful.
+# Compile of cpu_test.vhd was successful with warnings.
+# Compile of ram_test.vhd was successful with warnings.
+# Compile of ram.vhd was successful.
+# Compile of cpu_ram_test.vhd was successful with warnings.
+# 6 compiles, 0 failed with no errors.
+restart
+# ** Note: (vsim-12125) Error and warning message counts have been reset to '0' because of 'restart'.
+# Loading work.cpu_ram_test(test)
+# Loading work.cpu(processor)
+# Loading work.ram(reg)
+# ** Warning: (vsim-8683) Uninitialized out port /cpu_ram_test/dut/OE1 has no driver.
+# This port will contribute value (U) to the signal network.
+# ** Warning: (vsim-8683) Uninitialized out port /cpu_ram_test/dut/OE2 has no driver.
+# This port will contribute value (U) to the signal network.
+# ** Warning: (vsim-8683) Uninitialized out port /cpu_ram_test/dut/OUT1 has no driver.
+# This port will contribute value (U) to the signal network.
+# ** Warning: (vsim-8683) Uninitialized out port /cpu_ram_test/dut/OUT2 has no driver.
+# This port will contribute value (U) to the signal network.
+# ** Warning: (vsim-8683) Uninitialized out port /cpu_ram_test/dut/OUT3 has no driver.
+# This port will contribute value (U) to the signal network.
+# ** Warning: (vsim-8683) Uninitialized out port /cpu_ram_test/dut/AD2 has no driver.
+# This port will contribute value (U) to the signal network.
+run
+# GetModuleFileName: The specified module could not be found.
+# 
+# 
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ps  Iteration: 1  Instance: /cpu_ram_test/dut2
+restart
+# ** Note: (vsim-12125) Error and warning message counts have been reset to '0' because of 'restart'.
+# ** Warning: (vsim-8683) Uninitialized out port /cpu_ram_test/dut/OE1 has no driver.
+# This port will contribute value (U) to the signal network.
+# ** Warning: (vsim-8683) Uninitialized out port /cpu_ram_test/dut/OE2 has no driver.
+# This port will contribute value (U) to the signal network.
+# ** Warning: (vsim-8683) Uninitialized out port /cpu_ram_test/dut/OUT1 has no driver.
+# This port will contribute value (U) to the signal network.
+# ** Warning: (vsim-8683) Uninitialized out port /cpu_ram_test/dut/OUT2 has no driver.
+# This port will contribute value (U) to the signal network.
+# ** Warning: (vsim-8683) Uninitialized out port /cpu_ram_test/dut/OUT3 has no driver.
+# This port will contribute value (U) to the signal network.
+# ** Warning: (vsim-8683) Uninitialized out port /cpu_ram_test/dut/AD2 has no driver.
+# This port will contribute value (U) to the signal network.
+run
+# GetModuleFileName: The specified module could not be found.
+# 
+# 
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ps  Iteration: 1  Instance: /cpu_ram_test/dut2

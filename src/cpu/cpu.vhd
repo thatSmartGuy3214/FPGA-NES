@@ -60,8 +60,11 @@ architecture processor of CPU is
 	type opcode is 
 		(
 		LDA,
+		STA,
 		LDX,
+		STX,
 		LDY,
+		STY,
 		ADC,
 		SBC,
 		AND_CODE,
@@ -200,6 +203,14 @@ begin
 									address <= std_logic_vector("00000000" & low_byte);
 									R_W <= '1';
 								
+								when LDX =>			
+									address <= std_logic_vector("00000000" & low_byte);
+									R_W <= '1';
+								
+								when LDY =>			
+									address <= std_logic_vector("00000000" & low_byte);
+									R_W <= '1';
+								
 								when ADC =>
 									address <= std_logic_vector("00000000" & low_byte);
 									R_W <= '1';
@@ -207,6 +218,18 @@ begin
 								when AND_CODE =>
 									address <= std_logic_vector("00000000" & low_byte);
 									R_W <= '1';
+								
+								when STA =>
+									address <= std_logic_vector("00000000" & low_byte);
+									R_W <= '0';
+								
+								when STX =>
+									address <= std_logic_vector("00000000" & low_byte);
+									R_W <= '0';
+								
+								when STY =>
+									address <= std_logic_vector("00000000" & low_byte);
+									R_W <= '0';
 								
 								when ASL =>
 									address <= std_logic_vector("00000000" & low_byte);
@@ -297,16 +320,46 @@ begin
 						mode <= ZERO_PAGE;
 						PC <= PC + 1;
 					
+					when x"85" =>
+						IR <= STA;
+						curr_op <= FETCH_ZERO_PAGE;
+						mode <= ZERO_PAGE;
+						PC <= PC + 1;
+					
 					when x"A2" =>
 						IR <= LDX;
 						curr_op <= USE_VALUE;
 						mode <= IMMEDIATE;
 						PC <= PC + 1;
 					
+					when x"A6" =>
+						IR <= LDX;
+						curr_op <= FETCH_ZERO_PAGE;
+						mode <= ZERO_PAGE;
+						PC <= PC + 1;
+					
+					when x"86" =>
+						IR <= STX;
+						curr_op <= FETCH_ZERO_PAGE;
+						mode <= ZERO_PAGE;
+						PC <= PC + 1;
+					
 					when x"A0" =>
 						IR <= LDY;
 						curr_op <= USE_VALUE;
 						mode <= IMMEDIATE;
+						PC <= PC + 1;
+					
+					when x"A4" =>
+						IR <= LDY;
+						curr_op <= FETCH_ZERO_PAGE;
+						mode <= ZERO_PAGE;
+						PC <= PC + 1;
+					
+					when x"84" =>
+						IR <= STY;
+						curr_op <= FETCH_ZERO_PAGE;
+						mode <= ZERO_PAGE;
 						PC <= PC + 1;
 					
 					when x"69" =>
@@ -574,7 +627,22 @@ begin
 						
 						if curr_op = FETCH_ZERO_PAGE then
 							low_byte <= DIN;
-							curr_op <= FETCH_FROM_ADDR;
+							
+							case IR is
+							
+								when STA =>
+									curr_op <= WRITE_TO_ADDR;
+								
+								when STX =>
+									curr_op <= WRITE_TO_ADDR;
+									
+								when STY =>
+									curr_op <= WRITE_TO_ADDR;
+							
+								when others =>
+									curr_op <= FETCH_FROM_ADDR;
+							
+							end case;
 							
 						elsif (curr_op = FETCH_FROM_ADDR) or (curr_op = DUMMY_WRITE) or (curr_op = WRITE_TO_ADDR) then
 					
@@ -584,6 +652,16 @@ begin
 									A <= DIN;
 									PC <= PC + 1;
 									curr_op <= FETCH_CODE;
+								
+								when LDX =>
+									X <= DIN;
+									curr_op <= FETCH_CODE;
+									PC <= PC + 1;
+								
+								when LDY =>
+									Y <= DIN;
+									curr_op <= FETCH_CODE;
+									PC <= PC + 1;
 								
 								when ADC =>
 									sum := unsigned("0" & A) + unsigned("0" & DIN) + unsigned'('0' & P(0));
@@ -646,6 +724,22 @@ begin
 										PC <= PC + 1;
 									
 									end if;
+								
+								when STA =>
+									DOUT <= A;
+									PC <= PC + 1;
+									curr_op <= FETCH_CODE;
+								
+								when STX =>
+									DOUT <= X;
+									PC <= PC + 1;
+									curr_op <= FETCH_CODE;
+									
+								when STY =>
+									DOUT <= Y;
+									PC <= PC + 1;
+									curr_op <= FETCH_CODE;
+									
 								
 								when others =>
 									PC <= PC;

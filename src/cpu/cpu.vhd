@@ -1,5 +1,5 @@
 -- NES CPU
--- I will only be implementing the official opcodes. I'm too lazy to implement the other codes.
+-- I will only be implementing the official opcodes. I'm too lazy to implement the unofficial codes.
 -- Hexidecimal is the number system that is utilised by the NES
 -- I will also try to document the instruction cycle as much as possible(So that I don't confuse myself)
 
@@ -15,7 +15,7 @@ entity CPU is
 		
 		-- BUSES
 		DIN : in std_logic_vector (7 downto 0);
-		DOUT : in std_logic_vector (7 downto 0);
+		DOUT : out std_logic_vector (7 downto 0);
 		ADDR : out std_logic_vector (15 downto 0) := "0000000000000000";
 		R_W : out std_logic; -- Bit for reading and writing; 0 - Write, 1 - Read
 		RAM_ENABLE : out std_logic := '0';
@@ -51,42 +51,11 @@ entity CPU is
 
 end CPU;
 
-
-library IEEE;
-use IEEE.std_logic_1164.all;
-use IEEE.numeric_std.all;
-
-entity flow_check is
-	
-	port (
-		A : in std_logic_vector (7 downto 0);
-		B : in std_logic_vector (7 downto 0);
-		
-		Carry : out std_logic
-		
-	);
-	
-end flow_check;
-
-architecture flow of flow_check is
-	signal sum : integer range -128 to 127;
-	signal sum_to_bytes : std_logic_vector (7 downto 0);
-
-begin
-	
-	sum <= to_integer(signed(A)) + to_integer(signed(B));
-	sum_to_bytes <= std_logic_vector(to_signed(sum, 8));
-	
-	Carry <= (NOT(A(7)) and NOT(B(7)) AND sum_to_bytes(7)) or (A(7) and B(7) AND NOT(sum_to_bytes(7)));
-
-end flow;
-
-
 architecture processor of CPU is
 
 	type addr_mode is 
 	( ZERO_PAGE, I_ZERO_PAGE_X, I_ZERO_PAGE_Y, ABSOLUTE, I_ABS_X, I_ABS_Y, INDIRECT, IMPLIED, 
-	ACCUMALATOR, IMMEDIATE, REL, I_INDIRECT, INDIRECT_I); -- Addressing modes (In the  order found in the NESDoc.pdf
+	ACCUMALATOR, IMMEDIATE, REL, I_INDIRECT, INDIRECT_I); -- Addressing modes (In the  order found in the NESDoc.pdf)
 	
 	type opcode is 
 		(
@@ -102,7 +71,9 @@ architecture processor of CPU is
 		EOR,
 		CMP,
 		CPX,
-		CPY
+		CPY,
+		NOP, 
+		ASL
 			
 		);
 	
@@ -114,11 +85,12 @@ architecture processor of CPU is
 			FETCH_LOW_BYTE,
 			FETCH_HIGH_BYTE,
 			USE_VALUE,
-			INSTRUCTION_COMPLETE,
+			DUMMY_WRITE,
+			DUMMY_READ,
 			WRITE_TO_ADDR
 		);
 	
-	-- clock enable system to use a single clock (Avoid unnessary synthesis issues
+	-- clock enable system to use a single clock (Avoid unnessary synthesis issues)
 	signal counter : integer range 0 to 1 := 0;
 	signal phase1 : std_logic := '0'; -- ON when counter is 0
 	signal phase2 : std_logic := '0'; -- ON when counter is 1
@@ -128,7 +100,7 @@ architecture processor of CPU is
 	signal PC : integer range 0 to 65535 := 0; -- Program Counter (Might change this later. Just very inconvenient to do converesions between unsigned integers and std_logic vector)
 	signal SP : integer range 0 to 255 := 0; -- Stack pointer (The stack has 256 entries)
 	signal P : std_logic_vector (7 downto 0) := "00000000"; -- Status register
-	signal IR : opcode; -- Instruction register (Hods the current instruction
+	signal IR : opcode; -- Instruction register (Holds the current instruction)
 	
 		
 	-- General
@@ -143,6 +115,9 @@ architecture processor of CPU is
 	
 	signal low_byte : std_logic_vector (7 downto 0);
 	signal high_byte : std_logic_vector (7 downto 0);
+	
+	signal temp : std_logic_vector (7 downto 0);
+	signal temp_result : std_logic_vector (7 downto 0);
 	
 begin
 	
@@ -214,22 +189,39 @@ begin
 						
 						
 					when ZERO_PAGE =>
-						case IR is
-							when LDA =>
-								if curr_op = FETCH_ZERO_PAGE then
-									address <= std_logic_vector(to_unsigned(PC, 16));
-									
-								elsif curr_op = FETCH_FROM_ADDR then
-									address <= std_logic_vector("00000000" & low_byte);
-								
-								end if;
-								
-								R_W <= '1';
-							
-							when others =>
-								R_W <= '1';
 						
-						end case;
+						if curr_op = FETCH_ZERO_PAGE then
+							address <= std_logic_vector(to_unsigned(PC, 16));
+							R_W <= '1';
+						elsif (curr_op = FETCH_FROM_ADDR) or (curr_op = DUMMY_WRITE) or (curr_op = WRITE_TO_ADDR) then
+						
+							case IR is
+								when LDA =>			
+									address <= std_logic_vector("00000000" & low_byte);
+									R_W <= '1';
+								
+								when ADC =>
+									address <= std_logic_vector("00000000" & low_byte);
+									R_W <= '1';
+								
+								when AND_CODE =>
+									address <= std_logic_vector("00000000" & low_byte);
+									R_W <= '1';
+								
+								when ASL =>
+									address <= std_logic_vector("00000000" & low_byte);
+									if curr_op = FETCH_FROM_ADDR then
+										R_W <= '1';
+									elsif (curr_op = DUMMY_WRITE) or (curr_op = WRITE_TO_ADDR) then
+										R_W <= '0';
+									end if;
+								
+								when others =>
+									R_W <= '1';
+							
+							end case;
+						
+						end if;
 						
 					when I_ZERO_PAGE_X =>
 						AD1 <= '0';
@@ -252,6 +244,10 @@ begin
 								R_W <= '1';
 								
 							when CLC =>
+								address <= std_logic_vector(to_unsigned(PC, 16));
+								R_W <= '1';
+							
+							when NOP =>
 								address <= std_logic_vector(to_unsigned(PC, 16));
 								R_W <= '1';
 								
@@ -319,35 +315,45 @@ begin
 						mode <= IMMEDIATE;
 						PC <= PC + 1;
 					
+					when x"65" =>
+						IR <= ADC;
+						curr_op <= FETCH_ZERO_PAGE;
+						mode <= ZERO_PAGE;
+						PC <= PC + 1;
+					
 					when x"E9" =>
 						IR <= SBC;
 						curr_op <= USE_VALUE;
 						mode <= IMMEDIATE;
 						PC <= PC + 1;
 					 
-					 when x"29" =>
+					when x"29" =>
 						IR <= AND_CODE;
 						curr_op <= USE_VALUE;
 						mode <= IMMEDIATE;
 						PC <= PC + 1;
+					
+					when x"25" =>
+						IR <= AND_CODE;
+						curr_op <= FETCH_ZERO_PAGE;
+						mode <= ZERO_PAGE;
+						PC <= PC + 1;
 						
-					 when x"09" =>
+					when x"09" =>
 						IR <= ORA;
 						curr_op <= USE_VALUE;
 						mode <= IMMEDIATE;
 						PC <= PC + 1;
 					 
-					 when x"38" =>
+					when x"38" =>
 						IR <= SEC;
 						curr_op <= USE_VALUE;
 						mode <= IMPLIED;
-						PC <= PC + 1;
 					
 					when x"18" =>
 						IR <= CLC;
 						curr_op <= USE_VALUE;
 						mode <= IMPLIED;
-						PC <= PC + 1;
 					
 					when x"49" =>
 						IR <= EOR;
@@ -373,6 +379,18 @@ begin
 						mode <= IMMEDIATE;
 						PC <= PC + 1;
 						
+					when x"EA" =>
+						IR <= NOP;
+						curr_op <= DUMMY_READ;
+						mode <= IMPLIED;
+						--PC <= PC + 1;
+					
+					when x"06" =>
+						IR <= ASL;
+						curr_op <= FETCH_ZERO_PAGE;
+						mode <= ZERO_PAGE;
+						PC <= PC + 1;
+						
 					when others => 
 						PC <= PC + 1; -- MUST CHANGE!!!! NOT THE BEST WAY TO DEAL WITH INVALID(UNOFFICIAL) OPCODES
 				
@@ -388,12 +406,15 @@ begin
 							when LDA =>
 								A <= DIN;
 								curr_op <= FETCH_CODE;
+								PC <= PC + 1;
 							when LDX =>
 								X <= DIN;
 								curr_op <= FETCH_CODE;
+								PC <= PC + 1;
 							when LDY =>
 								Y <= DIN;
 								curr_op <= FETCH_CODE;
+								PC <= PC + 1;
 							when ADC =>
 								sum := unsigned("0" & A) + unsigned("0" & DIN) + unsigned'('0' & P(0));
 								result := std_logic_vector(sum(7 downto 0));
@@ -413,6 +434,7 @@ begin
 								A <= result;
 									
 								curr_op <= FETCH_CODE;
+								PC <= PC + 1;
 							
 							when SBC =>
 								complement := -(signed(DIN));
@@ -433,6 +455,7 @@ begin
 								A <= result;
 									
 								curr_op <= FETCH_CODE;
+								PC <= PC + 1;
 							
 							when AND_CODE =>
 								result := A AND DIN;
@@ -447,6 +470,7 @@ begin
 								A <= result;
 									
 								curr_op <= FETCH_CODE;
+								PC <= PC + 1;
 							
 							when ORA =>
 								result := A OR DIN;
@@ -461,6 +485,7 @@ begin
 								A <= result;
 									
 								curr_op <= FETCH_CODE;
+								PC <= PC + 1;
 							
 							when EOR =>
 								result := A XOR DIN;
@@ -475,6 +500,7 @@ begin
 								A <= result;
 								
 								curr_op <= FETCH_CODE;
+								PC <= PC + 1;
 							
 							when CMP =>
 								sum := unsigned('0' & A) - unsigned('0' & DIN);
@@ -496,6 +522,7 @@ begin
 								
 								
 								curr_op <= FETCH_CODE;
+								PC <= PC + 1;
 							
 							when CPX =>
 								sum := unsigned('0' & X) - unsigned('0' & DIN);
@@ -517,6 +544,7 @@ begin
 								
 								
 								curr_op <= FETCH_CODE;
+								PC <= PC + 1;
 							
 							when CPY =>
 								sum := unsigned('0' & Y) - unsigned('0' & DIN);
@@ -536,30 +564,95 @@ begin
 								
 								P(7) <= result(7);
 								
-								curr_op <= FETCH_CODE;
-								
-								
+								curr_op <= FETCH_CODE;	
+								PC <= PC + 1;
 						
 						end case;
 						
 						
 					when ZERO_PAGE =>
-						case IR is
 						
-							when LDA =>
-								if curr_op = FETCH_ZERO_PAGE then
-									low_byte <= DIN;
-									curr_op <= FETCH_FROM_ADDR;
-								elsif curr_op = FETCH_FROM_ADDR then
+						if curr_op = FETCH_ZERO_PAGE then
+							low_byte <= DIN;
+							curr_op <= FETCH_FROM_ADDR;
+							
+						elsif (curr_op = FETCH_FROM_ADDR) or (curr_op = DUMMY_WRITE) or (curr_op = WRITE_TO_ADDR) then
+					
+							case IR is
+							
+								when LDA =>
 									A <= DIN;
 									PC <= PC + 1;
 									curr_op <= FETCH_CODE;
-								end if;
 								
-							when others =>
-								PC <= PC;
+								when ADC =>
+									sum := unsigned("0" & A) + unsigned("0" & DIN) + unsigned'('0' & P(0));
+									result := std_logic_vector(sum(7 downto 0));
+									-- Set flags
+									
+									P(0) <= sum(8);
+									
+									if result = "00000000" then
+										P(1) <= '1';
+									else
+										P(1) <= '0';
+									end if;
+												
+									P(6) <= (result(7) xor A(7)) and (result(7) xor DIN(7));
+									P(7) <= result(7);
+									
+									A <= result;
+										
+									curr_op <= FETCH_CODE;
+									PC <= PC + 1;
+								
+								when AND_CODE =>
+									result := A AND DIN;
+									
+									if result = "00000000" then
+										P(1) <= '1';
+									else
+										P(1) <= '0';
+									end if;
+									P(7) <= result(7);
+									
+									A <= result;
+										
+									curr_op <= FETCH_CODE;
+									PC <= PC + 1;
+								
+								when ASL =>
+									
+									if curr_op = FETCH_FROM_ADDR then
+										P(0) <= DIN(7);
+										temp <= DIN;
+										temp_result <= DIN(6 downto 0) & '0';
+										curr_op <= DUMMY_WRITE;
+										
+									elsif curr_op = DUMMY_WRITE then
+										if temp = "00000000" then
+											P(1) <= '1';
+										else
+											P(1) <= '0';
+										end if;
+										P(7) <= temp(7);
+										
+										curr_op <= WRITE_TO_ADDR;
+										DOUT <= temp;
+										
+									elsif curr_op = WRITE_TO_ADDR then
+										DOUT <= temp_result;
+										curr_op <= FETCH_CODE;
+										PC <= PC + 1;
+									
+									end if;
+								
+								when others =>
+									PC <= PC;
+							
+							end case;
 						
-						end case;
+						end if;
 						
 					when I_ZERO_PAGE_X =>
 						AD1 <= '0';
@@ -580,13 +673,20 @@ begin
 							when SEC =>
 								P(0) <= '1';
 								curr_op <= FETCH_CODE;
+								PC <= PC + 1;
 							
 							when CLC =>
 								P(0) <= '0';
 								curr_op <= FETCH_CODE;
+								PC <= PC + 1;
+							
+							when NOP =>
+								curr_op <= FETCH_CODE;
+								PC <= PC + 1;
 								
 							when others =>
 								PC <= PC;
+								curr_op <= FETCH_CODE;
 						
 						end case;
 						

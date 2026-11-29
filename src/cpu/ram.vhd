@@ -1,6 +1,6 @@
 -- Nes Work RAM
 -- 2KB memory
--- Asynchronous (So, data values just get updated without a clk and only get accessed when the CPU wants to read or write to it.
+-- Asynchronous. So, data values just get updated without a clk and only get accessed when the CPU wants to read or write to it.
 
 library IEEE;
 use IEEE.std_logic_1164.all;
@@ -22,16 +22,21 @@ end RAM;
 
 architecture reg of RAM is
 	type mem is array (0 to 2047) of std_logic_vector (7 downto 0); -- 2KB memory
---	signal data : mem := (
---		0      => x"A9",
---		1      => x"0F",
---		2      => x"A5",
---		3      => x"0F",
---		15     => x"FF",
---		others => x"00"
---	);
+	signal data : mem := (
+		0      => x"A9",
+		1      => x"03",
+		2      => x"65",
+		3      => x"0F",
+		4      => x"E9",
+		5		 => x"0E",
+		6      => x"25",
+		7      => x"10",
+		15     => x"01",
+		16     => x"F0",
+		others => x"00"
+	);
 
-	signal data : mem;
+	--signal data : mem;
 	
 	
 	signal loc : integer range 0 to 2047;

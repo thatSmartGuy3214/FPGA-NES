@@ -18,7 +18,7 @@ architecture test of CPU_RAM_TEST is
 			
 			-- BUSES
 			DIN : in std_logic_vector (7 downto 0);
-			DOUT : in std_logic_vector (7 downto 0);
+			DOUT : out std_logic_vector (7 downto 0);
 			ADDR : out std_logic_vector (15 downto 0);
 			R_W : out std_logic; -- Bit for reading and writing; 0 - Write, 1 - Read
 			RAM_ENABLE : out std_logic;

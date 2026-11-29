@@ -2,6 +2,8 @@ Task list
 
 CPU Opcode testing:
 Test: 
+IMPLIED: NOP (works)
+ZERO_PAGE: ADC #, AND#, ASL(works) (Test the rest before I work on more)
 
 Addressing modes:
 Immediate: Done!
@@ -18,3 +20,6 @@ APU Work:
 Cartridges
 - Testing is becoming slightly more tedious, so I need to create my own test cartridge. 
 - So, read up on cartridges and how they interact with the CPU, then have a test cartridge for testing!
+
+Bugs:
+- I noticed that the timing is off during the cpu_ram_test! It looks like I did not notice that during the cpu_test.vhd. (Fixed timing issues????? probably... :) )

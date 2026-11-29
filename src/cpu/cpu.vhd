@@ -76,7 +76,13 @@ architecture processor of CPU is
 		CPX,
 		CPY,
 		NOP, 
-		ASL
+		ASL,
+		TAX,
+		TAY,
+		TXA, 
+		TYA,
+		INC,
+		DEC
 			
 		);
 	
@@ -239,6 +245,22 @@ begin
 										R_W <= '0';
 									end if;
 								
+								when INC =>
+									address <= std_logic_vector("00000000" & low_byte);
+									if curr_op = FETCH_FROM_ADDR then
+										R_W <= '1';
+									elsif (curr_op = DUMMY_WRITE) or (curr_op = WRITE_TO_ADDR) then
+										R_W <= '0';
+									end if;
+								
+								when DEC =>
+									address <= std_logic_vector("00000000" & low_byte);
+									if curr_op = FETCH_FROM_ADDR then
+										R_W <= '1';
+									elsif (curr_op = DUMMY_WRITE) or (curr_op = WRITE_TO_ADDR) then
+										R_W <= '0';
+									end if;
+								
 								when others =>
 									R_W <= '1';
 							
@@ -271,6 +293,22 @@ begin
 								R_W <= '1';
 							
 							when NOP =>
+								address <= std_logic_vector(to_unsigned(PC, 16));
+								R_W <= '1';
+							
+							when TAX =>
+								address <= std_logic_vector(to_unsigned(PC, 16));
+								R_W <= '1';
+							
+							when TAY =>
+								address <= std_logic_vector(to_unsigned(PC, 16));
+								R_W <= '1';
+							
+							when TXA =>
+								address <= std_logic_vector(to_unsigned(PC, 16));
+								R_W <= '1';
+							
+							when TYA =>
 								address <= std_logic_vector(to_unsigned(PC, 16));
 								R_W <= '1';
 								
@@ -440,6 +478,38 @@ begin
 					
 					when x"06" =>
 						IR <= ASL;
+						curr_op <= FETCH_ZERO_PAGE;
+						mode <= ZERO_PAGE;
+						PC <= PC + 1;
+					
+					when x"AA" =>
+						IR <= TAX;
+						curr_op <= USE_VALUE;
+						mode <= IMPLIED;
+					
+					when x"A8" =>
+						IR <= TAY;
+						curr_op <= USE_VALUE;
+						mode <= IMPLIED;
+					
+					when x"8A" =>
+						IR <= TXA;
+						curr_op <= USE_VALUE;
+						mode <= IMPLIED;
+					
+					when x"98" =>
+						IR <= TYA;
+						curr_op <= USE_VALUE;
+						mode <= IMPLIED;
+					
+					when x"E6" =>
+						IR <= INC;
+						curr_op <= FETCH_ZERO_PAGE;
+						mode <= ZERO_PAGE;
+						PC <= PC + 1;
+					
+					when x"C6" =>
+						IR <= DEC;
 						curr_op <= FETCH_ZERO_PAGE;
 						mode <= ZERO_PAGE;
 						PC <= PC + 1;
@@ -708,12 +778,12 @@ begin
 										curr_op <= DUMMY_WRITE;
 										
 									elsif curr_op = DUMMY_WRITE then
-										if temp = "00000000" then
+										if temp_result = "00000000" then
 											P(1) <= '1';
 										else
 											P(1) <= '0';
 										end if;
-										P(7) <= temp(7);
+										P(7) <= temp_result(7);
 										
 										curr_op <= WRITE_TO_ADDR;
 										DOUT <= temp;
@@ -740,6 +810,61 @@ begin
 									PC <= PC + 1;
 									curr_op <= FETCH_CODE;
 									
+								when INC =>
+									
+									if curr_op = FETCH_FROM_ADDR then
+										temp <= DIN;
+										sum := unsigned('0' & DIN) + to_unsigned(1, 8);
+										temp_result <= std_logic_vector(sum(7 downto 0));
+										curr_op <= DUMMY_WRITE;
+									
+									elsif curr_op = DUMMY_WRITE then
+										DOUT <= temp;
+										
+										if temp_result = "00000000" then
+											P(1) <= '1';
+										else
+											P(1) <= '0';
+										end if;
+										P(7) <= temp_result(7);
+										
+										DOUT <= temp;
+										curr_op <= WRITE_TO_ADDR;
+									
+									elsif curr_op = WRITE_TO_ADDR then
+										DOUT <= temp_result;
+										curr_op <= FETCH_CODE;
+										PC <= PC + 1;
+									
+									end if;
+								
+								when DEC =>
+									
+									if curr_op = FETCH_FROM_ADDR then
+										temp <= DIN;
+										sum := unsigned('0' & DIN) - to_unsigned(1, 8);
+										temp_result <= std_logic_vector(sum(7 downto 0));
+										curr_op <= DUMMY_WRITE;
+									
+									elsif curr_op = DUMMY_WRITE then
+										DOUT <= temp;
+										
+										if temp_result = "00000000" then
+											P(1) <= '1';
+										else
+											P(1) <= '0';
+										end if;
+										P(7) <= temp_result(7);
+										
+										DOUT <= temp;
+										curr_op <= WRITE_TO_ADDR;
+									
+									elsif curr_op = WRITE_TO_ADDR then
+										DOUT <= temp_result;
+										curr_op <= FETCH_CODE;
+										PC <= PC + 1;
+									
+									end if;
 								
 								when others =>
 									PC <= PC;
@@ -775,6 +900,26 @@ begin
 								PC <= PC + 1;
 							
 							when NOP =>
+								curr_op <= FETCH_CODE;
+								PC <= PC + 1;
+							
+							when TAX =>
+								X <= A;
+								curr_op <= FETCH_CODE;
+								PC <= PC + 1;
+							
+							when TAY =>
+								Y <= A;
+								curr_op <= FETCH_CODE;
+								PC <= PC + 1;
+							
+							when TXA =>
+								A <= X;
+								curr_op <= FETCH_CODE;
+								PC <= PC + 1;
+							
+							when TYA =>
+								A <= Y;
 								curr_op <= FETCH_CODE;
 								PC <= PC + 1;
 								

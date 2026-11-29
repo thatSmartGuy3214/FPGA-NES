@@ -2,16 +2,16 @@ Task list
 
 CPU Opcode testing:
 Test: 
-IMPLIED: NOP (works)
+IMPLIED: NOP (works), TAX, TAY, TXA, TYA, INC, DEC (Test these tomorrow!)
 ZERO_PAGE: ADC #, AND#, ASL(works) (Test the rest before I work on more), STA #, LDX #, STX #, STY #
 
 Addressing modes:
 Immediate: Done!
-Immediate tests: Almost done
+Immediate tests: Done!
 
 
 Zero Page: Not Done
-Zero Page testing: Not started
+Zero Page testing: started
 
 
 APU Work:
